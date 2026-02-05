@@ -1,0 +1,173 @@
+/* controls.css - Control buttons and knobs */
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.control-group > label {
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: var(--mpc-light-gray);
+  letter-spacing: 1px;
+}
+
+/* Volume display */
+#master-volume-display {
+  display: inline-block;
+  min-width: 40px;
+  font-family: 'Courier New', monospace;
+  color: var(--lcd-orange);
+  font-weight: bold;
+  margin-left: 10px;
+}
+
+/* Transport controls styling */
+.transport-controls {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.transport-btn {
+  position: relative;
+  padding: 12px 24px;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  border: 2px solid rgba(255,255,255,0.1);
+  transition: all 0.2s;
+}
+
+.transport-btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 0;
+  height: 0;
+  background: rgba(255,255,255,0.2);
+  border-radius: 50%;
+  transition: width 0.3s, height 0.3s;
+}
+
+.transport-btn:active::before {
+  width: 100%;
+  height: 100%;
+}
+
+/* Play button icon */
+#play-btn::after {
+  content: '▶';
+  margin-left: 8px;
+  font-size: 10px;
+}
+
+/* Stop button icon */
+#stop-btn::after {
+  content: '■';
+  margin-left: 8px;
+  font-size: 10px;
+}
+
+/* Record button icon */
+#record-btn::after {
+  content: '●';
+  margin-left: 8px;
+  font-size: 10px;
+  color: #fff;
+}
+
+/* Load sample button */
+#load-sample-btn {
+  padding: 12px 24px;
+  background: var(--mpc-dark-gray);
+  border: 2px solid rgba(255,255,255,0.2);
+}
+
+#load-sample-btn:hover {
+  background: var(--mpc-gray);
+  border-color: rgba(255,255,255,0.4);
+}
+
+/* Control groups layout improvements */
+.controls-section .control-group {
+  background: rgba(0,0,0,0.2);
+  padding: 15px;
+  border-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+.controls-section .control-group:hover {
+  background: rgba(0,0,0,0.3);
+  border-color: rgba(255,255,255,0.1);
+}
+
+/* Disabled state */
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.btn:disabled:hover {
+  background: var(--mpc-dark-gray);
+}
+
+/* Active/playing state indicators */
+#play-btn.playing {
+  background: var(--btn-green);
+  box-shadow:
+    0 0 20px rgba(51, 170, 51, 0.5),
+    0 2px 4px rgba(0,0,0,0.3);
+  animation: pulse 2s infinite;
+}
+
+#stop-btn.stopping {
+  animation: flash 0.3s;
+}
+
+@keyframes flash {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* BPM display styling */
+#bpm-display {
+  font-size: 18px;
+  font-weight: bold;
+  min-width: 50px;
+  text-align: center;
+}
+
+/* Memory display color coding */
+#memory-display {
+  transition: color 0.3s;
+}
+
+#memory-display.warning {
+  color: #FFA500;
+}
+
+#memory-display.critical {
+  color: var(--btn-red);
+  animation: pulse 1s infinite;
+}
+
+/* Responsive controls */
+@media (max-width: 768px) {
+  .controls-section {
+    grid-template-columns: 1fr;
+  }
+
+  .transport-controls {
+    justify-content: center;
+  }
+
+  .transport-btn {
+    flex: 1;
+    min-width: 0;
+  }
+}

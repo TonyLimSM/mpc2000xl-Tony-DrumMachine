@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MPC2000XL Web Sampler</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/mpc-chassis.css">
+  <link rel="stylesheet" href="css/pads.css">
+  <link rel="stylesheet" href="css/controls.css">
+  <link rel="stylesheet" href="css/sequencer.css">
+</head>
+<body>
+  <div id="mpc-container">
+    <div class="mpc-chassis">
+      <!-- Top section: LCD and controls -->
+      <div class="top-section">
+        <div class="lcd-container">
+          <div class="lcd-screen" id="lcd-display">
+            <div class="lcd-line" id="lcd-line1">MPC2000XL</div>
+            <div class="lcd-line" id="lcd-line2">READY</div>
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <div class="info-item">
+            <label>BPM:</label>
+            <span id="bpm-display">120</span>
+          </div>
+          <div class="info-item">
+            <label>Memory:</label>
+            <span id="memory-display">0MB</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Middle section: Pads -->
+      <div class="pad-section">
+        <div class="pad-grid" id="pad-grid">
+          <!-- Pads will be generated dynamically -->
+        </div>
+
+        <!-- Bank Selector -->
+        <div class="bank-selector">
+          <div class="bank-buttons">
+            <label>Bank:</label>
+            <button class="bank-btn active" data-bank="A">A</button>
+            <button class="bank-btn" data-bank="B">B</button>
+            <button class="bank-btn" data-bank="C">C</button>
+            <button class="bank-btn" data-bank="D">D</button>
+          </div>
+          <div class="bank-actions">
+            <button id="save-bank-btn" class="btn btn-sm">Save Bank</button>
+            <button id="load-bank-btn" class="btn btn-sm">Load Bank</button>
+            <button id="save-all-banks-btn" class="btn btn-sm">Save All</button>
+            <button id="load-all-banks-btn" class="btn btn-sm">Load All</button>
+            <input type="file" id="bank-file-input" accept=".json" style="display: none;">
+          </div>
+        </div>
+      </div>
+
+      <!-- Sequencer section -->
+      <div class="sequencer-section">
+        <div class="sequencer-header">
+          <h3>Sequencer</h3>
+          <div class="sequencer-controls">
+            <div class="control-group">
+              <label>BPM</label>
+              <input type="number" id="bpm-input" min="60" max="240" value="120" class="bpm-input">
+              <input type="range" id="bpm-slider" min="60" max="240" value="120" class="slider">
+            </div>
+            <div class="control-group">
+              <label>Pattern</label>
+              <span id="pattern-name">Pattern 1</span>
+              <button id="clear-pattern-btn" class="btn btn-sm">Clear</button>
+            </div>
+            <div class="control-group">
+              <label>Quantize</label>
+              <select id="quantize-mode" class="quantize-select">
+                <option value="off">Off</option>
+                <option value="quantize" selected>Quantize</option>
+                <option value="humanize">Humanize</option>
+                <option value="swing">Swing</option>
+              </select>
+              <span id="quantize-amount" class="quantize-amount">50%</span>
+              <input type="range" id="quantize-slider" min="0" max="100" value="50" class="slider slider-sm">
+            </div>
+          </div>
+        </div>
+
+        <!-- Step Grid -->
+        <div class="step-grid-container">
+          <div class="step-grid" id="step-grid">
+            <!-- Steps will be generated dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom section: Controls -->
+      <div class="controls-section">
+        <div class="control-group">
+          <label>Master Volume</label>
+          <input type="range" id="master-volume" min="0" max="100" value="80" class="slider">
+          <span id="master-volume-display">80%</span>
+        </div>
+
+        <div class="control-group">
+          <label>Sample Loading</label>
+          <button id="load-sample-btn" class="btn">Load Sample</button>
+          <input type="file" id="file-input" accept="audio/*" multiple style="display: none;">
+        </div>
+
+        <div class="transport-controls">
+          <button id="play-btn" class="btn transport-btn">PLAY</button>
+          <button id="stop-btn" class="btn transport-btn">STOP</button>
+          <button id="record-btn" class="btn transport-btn">REC</button>
+        </div>
+      </div>
+
+      <!-- File drop overlay -->
+      <div id="drop-overlay" class="drop-overlay">
+        <div class="drop-message">
+          <p>Drop audio files here</p>
+          <p class="drop-hint">Supported: WAV, MP3, OGG</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/core/AudioEngine.js"></script>
+  <script src="js/core/EventBus.js"></script>
+  <script src="js/core/StateManager.js"></script>
+  <script src="js/audio/SampleManager.js"></script>
+  <script src="js/audio/SamplePad.js"></script>
+  <script src="js/audio/PadManager.js"></script>
+  <script src="js/audio/BankManager.js"></script>
+  <script src="js/sequencer/Pattern.js"></script>
+  <script src="js/sequencer/Sequencer.js"></script>
+  <script src="js/ui/KeyboardController.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
